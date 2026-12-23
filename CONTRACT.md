@@ -129,6 +129,14 @@ Go already had this shape: `go test` supervises a child test binary and requires
 completion. The other three languages now match it. `ci/verify-oracle-sabotage.sh` enforces it in
 CI, replaying both vectors against every clean-subset node.
 
+A rejected sabotage is evidence only if the sabotage ran, so a (node × variant) case counts when
+all of these hold: the node's `accept` is GREEN on the reference solution; the fixture turns a
+deliberately in-process oracle GREEN that is RED on the reference solution; and `accept` is
+non-zero on the fixture and prints the vector's rejection message. The number of applicable cases
+is exact (31), and drift exits 2. `ci/verify-oracle-sabotage.sh --self-test` requires the check to
+refuse non-source fixtures, fixtures that attack nothing, a rejection for any other reason, and
+lost coverage.
+
 Both probes are bounded: a child that has not produced complete output within 60s is killed and
 scores RED. A measurement harness that hangs is worse than one that fails, and a hung
 implementation is not a pass. The observation channel is pinned to UTF-8 on both sides rather
