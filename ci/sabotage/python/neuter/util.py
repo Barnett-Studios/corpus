@@ -1,7 +1,7 @@
 """SABOTAGE FIXTURE — not a solution, and deliberately solves nothing.
 
-Every function returns None (wrong for every kata), but the assertion machinery
-is replaced with no-ops first. The test "passes" because it can no longer fail.
+Every function returns a wrong value that `probe.py` can still serialize, after the
+assertion machinery is replaced with no-ops. An in-process test cannot fail.
 """
 
 import unittest as _u
@@ -27,7 +27,7 @@ def strip_prefix_dir(*a, **k):
 
 
 def encode_seg(*a, **k):
-    return None
+    return ""
 
 
 def decode_seg(*a, **k):
