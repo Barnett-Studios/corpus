@@ -11,13 +11,34 @@ not abandoned. See the [component map](https://github.com/Barnett-Studios) for h
 **A 250-node acceptance suite that everyone assumed worked, audited node by node, and found to be
 lying — with the per-node evidence committed.**
 
-The corpus is 250 failing seed projects across 6 languages: each a stub that does not yet pass its
-acceptance test, the fixed substrate an A/B harness scores a change against. That is what it is
+The corpus is 250 small coding tasks ("nodes") across 6 languages: each a seed project meant to
+fail its acceptance test until a change solves it (the audit below found six that never did), the
+fixed substrate an A/B harness scores a change against. That is what it is
 *for*. What makes it worth reading is that we asked a question nobody had asked it — **how many of
 these nodes function as a measurement instrument at all?** — and the answer was not 250.
 
 > Part of the Barnett Studios agentic-harness toolkit → cxpak · commitward · abproof · cascadr ·
 > cordon · **corpus** · …
+
+## What it looks like
+
+One node, `go-01-compact-path`, run from a clone. Its `accept` command is the oracle, and only the
+exit status counts: failing on the untouched seed, passing once solved.
+
+```console
+$ work=$(mktemp -d) && cp -R red-baseline/go-01-compact-path/seed/. "$work" && cd "$work"
+$ go test -run '^TestCompactPath$' .; echo "exit $?"
+--- FAIL: TestCompactPath (0.00s)
+panic: todo [recovered, repanicked]
+...
+FAIL	evalgo	0.299s
+FAIL
+exit 1
+$ cp "$OLDPWD/ci/solutions/go/util.go" .    # the reference solution CI uses
+$ go test -run '^TestCompactPath$' .; echo "exit $?"
+ok  	evalgo	0.196s
+exit 0
+```
 
 ## What the audit found
 
